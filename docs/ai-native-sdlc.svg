@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" role="img" aria-labelledby="t d">
+  <title id="t">The AI-native SDLC loop</title>
+  <desc id="d">Plan, Design, Build, Test, Deploy and Maintain form a loop. Each stage leaves work in git that the next stage reads, and a finding in Maintain starts the next Plan.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; text-anchor: middle; fill: #1f2933; }
+    .title { font-size: 20px; font-weight: 600; }
+    .name { font-size: 19px; font-weight: 600; }
+    .file { font-size: 15px; fill: #52606d; }
+    .story { font-size: 17px; }
+    .gate { font-size: 15px; font-weight: 600; fill: #a8400f; }
+    .card { fill: #ffffff; stroke: #cbd2d9; stroke-width: 1.5; }
+    .active { fill: #fdeee4; stroke: #c2571a; stroke-width: 2.5; }
+    .track { fill: none; stroke: #9aa5b1; stroke-width: 2; stroke-dasharray: 5 5; }
+    .arrow { fill: #7b8794; }
+    .token { fill: #c2571a; stroke: #ffffff; stroke-width: 3; transform: translate(150px, 160px); animation: move 24s ease-in-out infinite; }
+    .step { opacity: 0; animation: show 24s linear infinite; animation-delay: calc(var(--i) * 4s); }
+    .still { opacity: 0; }
+    @keyframes show { 0%, 16.6%, 100% { opacity: 0; } 1.5%, 14.5% { opacity: 1; } }
+    @keyframes move {
+      0.00%, 13.00% { transform: translate(150px, 160px); }
+      16.67%, 29.67% { transform: translate(420px, 160px); }
+      33.33%, 46.33% { transform: translate(690px, 160px); }
+      50.00%, 63.00% { transform: translate(690px, 290px); }
+      66.67%, 79.67% { transform: translate(420px, 290px); }
+      83.33%, 96.33% { transform: translate(150px, 290px); }
+      100% { transform: translate(150px, 160px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .step, .token { animation: none; }
+      .still { opacity: 1; }
+    }
+  </style>
+  <rect x="1" y="1" width="838" height="408" rx="14" fill="#f7f8fa" stroke="#d9dee4"/>
+  <text class="title" x="420" y="42">Each stage leaves work in git that the next stage reads</text>
+  <path class="track" d="M150 160H690V290H150Z"/>
+  <path class="arrow" d="M683 220h14l-7 12zM143 232h14l-7-12z"/>
+  <rect class="card" x="30" y="70" width="240" height="90" rx="10"/>
+  <rect class="step active" style="--i:0" x="30" y="70" width="240" height="90" rx="10"/>
+  <text class="name" x="150" y="110">1. Plan</text>
+  <text class="file" x="150" y="136">intent.md</text>
+  <rect class="card" x="300" y="70" width="240" height="90" rx="10"/>
+  <rect class="step active" style="--i:1" x="300" y="70" width="240" height="90" rx="10"/>
+  <text class="name" x="420" y="110">2. Design</text>
+  <text class="file" x="420" y="136">spec.md</text>
+  <rect class="card" x="570" y="70" width="240" height="90" rx="10"/>
+  <rect class="step active" style="--i:2" x="570" y="70" width="240" height="90" rx="10"/>
+  <text class="name" x="690" y="110">3. Build</text>
+  <text class="file" x="690" y="136">plan.md and code</text>
+  <rect class="card" x="570" y="290" width="240" height="90" rx="10"/>
+  <rect class="step active" style="--i:3" x="570" y="290" width="240" height="90" rx="10"/>
+  <text class="name" x="690" y="330">4. Test</text>
+  <text class="file" x="690" y="356">tests and CI</text>
+  <rect class="card" x="300" y="290" width="240" height="90" rx="10"/>
+  <rect class="step active" style="--i:4" x="300" y="290" width="240" height="90" rx="10"/>
+  <text class="name" x="420" y="330">5. Deploy</text>
+  <text class="file" x="420" y="356">pull request</text>
+  <rect class="card" x="30" y="290" width="240" height="90" rx="10"/>
+  <rect class="step active" style="--i:5" x="30" y="290" width="240" height="90" rx="10"/>
+  <text class="name" x="150" y="330">6. Maintain</text>
+  <text class="file" x="150" y="356">monitor</text>
+  <text class="story still" x="420" y="231">A finding in Maintain starts the next Plan</text>
+  <g class="step" style="--i:0">
+    <text class="story" x="420" y="220">The homepage shows petrol at ₹102.12 and at ₹106.39</text>
+    <text class="gate" x="420" y="246">Product owner accepts the intent</text>
+  </g>
+  <g class="step" style="--i:1">
+    <text class="story" x="420" y="220">Two values for one price count as a conflict</text>
+    <text class="gate" x="420" y="246">Product owner settles the concerns</text>
+  </g>
+  <g class="step" style="--i:2">
+    <text class="story" x="420" y="220">Claude writes the check from the plan</text>
+    <text class="gate" x="420" y="246">Engineer approves the plan</text>
+  </g>
+  <g class="step" style="--i:3">
+    <text class="story" x="420" y="220">Tests run against a saved copy of the page</text>
+    <text class="gate" x="420" y="246">Tests must pass</text>
+  </g>
+  <g class="step" style="--i:4">
+    <text class="story" x="420" y="220">REVIEW.md tells the reviewer what to check</text>
+    <text class="gate" x="420" y="246">Code owner merges</text>
+  </g>
+  <g class="step" style="--i:5">
+    <text class="story" x="420" y="220">The check finds a conflict: that is the next intent</text>
+    <text class="gate" x="420" y="246">Service owner fixes, schedules or dismisses it</text>
+  </g>
+  <circle class="token" r="9"/>
+</svg>

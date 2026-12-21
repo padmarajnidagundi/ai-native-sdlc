@@ -6,6 +6,8 @@ It takes one small, real problem through the six stages of Anthropic's
 [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
 Each stage leaves a file in git that the next stage reads.
 
+![Animation of the AI-native SDLC loop. Plan, Design, Build, Test, Deploy and Maintain light up in turn, each showing what it leaves in git and who decides. Maintain leads back to Plan.](docs/ai-native-sdlc.svg)
+
 **The problem:** on 21 December 2026 the [indiarealtime.com](https://indiarealtime.com/)
 homepage showed petrol at ₹102.12/L in two places and ₹106.39/L in a third.
 **The change:** a command that finds conflicts like this.
