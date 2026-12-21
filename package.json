@@ -1,0 +1,10 @@
+{
+  "name": "ai-native-sdlc",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node src/check-prices.mjs"
+  }
+}
