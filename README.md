@@ -64,3 +64,60 @@ managed settings, production approval hooks, security scans and on-call use in S
 This example has no production deployment or API key, so it includes none of them.
 Two limits to know about: the hook covers Claude's Edit and Write tools but not shell
 commands, and requiring CI or a code owner's approval needs GitHub branch protection.
+
+## FAQ
+
+### What is an AI-native SDLC?
+A way of building software in which AI drafts the work at every stage and people make the
+decisions. Each stage saves its result in git, so the next stage, human or AI, can read it.
+
+### Do I need Claude Code to use this example?
+No. The tests, the price check and all the documents work without it. Claude Code is what
+uses `CLAUDE.md`, the skill and the hook.
+
+### Do I need an API key?
+No. Nothing in this repository calls an AI model when it runs.
+
+### Does the price check change the website?
+No. It reads the homepage once per run and prints what it finds.
+
+### Why does `npm run check` fail?
+Exit code 1 means it found prices that disagree, or a price it could not find on the page.
+Exit code 2 means it could not read the page. `npm test` is the command that tells you
+whether the code works.
+
+### How do I use this in my own project?
+Copy [the intent template](intent/TEMPLATE.md) and describe one small problem. Then write
+`spec.md` and `plan.md` beside it, with a person approving each one before the next begins.
+Replace `CLAUDE.md` and the skill with your own project's commands and rules.
+
+### Is this an official Anthropic project?
+No. It is an independent example based on Anthropic's published playbook.
+
+## Questions?
+
+If you have any questions:
+
+- 💬 Open a [GitHub Discussion](https://github.com/padmarajnidagundi/ai-native-sdlc/discussions)
+- 🐛 Report bugs via [GitHub Issues](https://github.com/padmarajnidagundi/ai-native-sdlc/issues)
+
+**Response time:** Typically 24-48 hours.
+
+---
+
+### First-Time Contributors Welcome! 👋👋👋👋👋👋
+
+New to open source? No problem! Look for issues labelled
+[`good first issue`](https://github.com/padmarajnidagundi/ai-native-sdlc/labels/good%20first%20issue) or
+[`help wanted`](https://github.com/padmarajnidagundi/ai-native-sdlc/labels/help%20wanted).
+We provide mentorship and guidance to help you succeed.
+
+If none are open, here are some ways to start:
+
+- Fix a typo, or improve an explanation that confused you
+- Add a test for a case the price check does not cover yet
+- Add an intent for a small problem, using [the template](intent/TEMPLATE.md)
+
+Fork the repository, make your change on a branch, run `npm test`, and open a pull request.
+
+**Thank you for making the AI-native SDLC easier to learn for everyone!** 🚀
