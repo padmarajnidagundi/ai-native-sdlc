@@ -44,6 +44,42 @@ The last row is the loop: a result from the running check starts the next change
 the documents are marked as proposed or awaiting review. In real use, each approval
 happens before the next stage starts.
 
+## Spec-driven development
+
+This repository is built spec-first: the code is written from an approved spec. Prompts
+and memory are not the source. Every change goes through the same lifecycle:
+
+```
+intent.md  ->  spec.md  ->  plan.md  ->  tests  ->  code  ->  monitor  ->  next intent.md
+   why           what          how       proof    result     feedback
+```
+
+1. **Intent.** State the problem, the evidence and the open questions. Say what success
+   looks like, but leave out the solution. See [intent.md](intent/001-price-consistency/intent.md).
+2. **Spec.** List numbered requirements, what is out of scope, and "concerns for a human":
+   the decisions the spec cannot make by itself. See [spec.md](intent/001-price-consistency/spec.md).
+3. **Plan.** Name the files in order and the decisions taken, and map each requirement to
+   a test. See [plan.md](intent/001-price-consistency/plan.md).
+4. **Tests first.** Write tests for each requirement before the code. For a bug, the
+   failing test comes first.
+5. **Code.** Write the code until the tests pass. If the code has to differ from the plan,
+   update `plan.md` in the same pull request so the documents stay true.
+6. **Feedback.** The running check reports what it finds, and a finding becomes a new
+   intent. That is how [intent 002](intent/002-fix-homepage-fuel-prices/intent.md) started.
+
+Rules that keep the spec in charge:
+
+- A person approves each document before the next one is written. Claude can draft all of
+  them, but only a human marks an intent as accepted.
+- Each requirement has a test. A requirement without one is not done.
+- When code and spec disagree, change one of them on purpose. Don't let them drift.
+- Fixtures are evidence from the live site. Add a new dated file instead of editing one to
+  make a test pass.
+
+Why work this way with AI: the spec is a short, reviewable file that both people and
+Claude read. A person can check that it is right in a few minutes, and it gives Claude
+less to guess, so the generated code is easier to review.
+
 ## Try the next change
 
 Open this repository in Claude Code and ask:
