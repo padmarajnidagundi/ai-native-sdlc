@@ -1,8 +1,8 @@
-# ai-native-sdlc
+# AI-Native SDLC, by Example
 
-A practical AI-native SDLC playbook using indiarealtime.com as an example.
+From intent to monitor in git: one real bug on indiarealtime.com, taken through every stage.
 
-It takes one small, real problem through the six stages of Anthropic's
+The stages are the six in Anthropic's
 [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
 Each stage leaves a file in git that the next stage reads.
 
