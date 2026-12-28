@@ -89,9 +89,30 @@ Open this repository in Claude Code and ask:
 
 ## What to measure
 
+Pick one number for speed and one for quality, so speed doesn't come at the cost of
+quality. Proposed for this repository:
+
+- **Speed:** days from a failed `npm run check` to a passing one
+- **Quality:** reverted pull requests divided by merged pull requests
+
+Useful signals along the way:
+
 - Time from the first conversation to a committed `intent.md`
 - Edits to `spec.md` after `plan.md` exists, which suggest the design was not settled
 - Time from a failed check to a triaged intent
+
+## Start in your own team
+
+[docs/where-to-start.md](docs/where-to-start.md) applies Anthropic's
+[where and how to start](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start)
+guide to this repository. It covers:
+
+- **Prerequisites,** with what this repository has and what is missing
+- **Targets and risk levels:** exploration, routine and critical, each with its own depth of review
+- **A first eval set,** built from the 21 December incident
+- **Owners** for each role
+- **Finding the stage where work waits longest,** and where each stage sits on crawl, walk, run
+- **A 30-day check** that decides whether to roll out, add tests or go back to shadow mode
 
 ## Left out to stay small
 
@@ -126,6 +147,7 @@ whether the code works.
 Copy [the intent template](intent/TEMPLATE.md) and describe one small problem. Then write
 `spec.md` and `plan.md` beside it, with a person approving each one before the next begins.
 Replace `CLAUDE.md` and the skill with your own project's commands and rules.
+To choose where to begin, follow [docs/where-to-start.md](docs/where-to-start.md).
 
 ### Is this an official Anthropic project?
 No. It is an independent example based on Anthropic's published playbook.
