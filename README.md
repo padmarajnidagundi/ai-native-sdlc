@@ -2,30 +2,114 @@
 
 From intent to monitor in git: one real bug on indiarealtime.com, taken through every stage.
 
-The stages are the six in Anthropic's
-[AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
-Each stage leaves a file in git that the next stage reads.
-
-![Animation of the AI-native SDLC loop. Plan, Design, Build, Test, Deploy and Maintain light up in turn, each showing what it leaves in git and who decides. Maintain leads back to Plan.](docs/ai-native-sdlc.svg)
+[![ci](https://github.com/padmarajnidagundi/ai-native-sdlc/actions/workflows/ci.yml/badge.svg)](https://github.com/padmarajnidagundi/ai-native-sdlc/actions/workflows/ci.yml)
+![Node 20+](https://img.shields.io/badge/node-%3E%3D20-brightgreen)
+![Dependencies: none](https://img.shields.io/badge/dependencies-none-blue)
 
 **The problem:** on 21 December 2026 the [indiarealtime.com](https://indiarealtime.com/)
 homepage showed petrol at ₹102.12/L in two places and ₹106.39/L in a third.
-**The change:** a command that finds conflicts like this.
+**The change:** a command that finds conflicts like this. It was built through the six
+stages of Anthropic's
+[AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook),
+and each stage left a file in git that the next stage reads.
 
-## Run it
+![Animation of the AI-native SDLC loop. Plan, Design, Build, Test, Deploy and Maintain light up in turn, each showing what it leaves in git and who decides. Maintain leads back to Plan.](docs/ai-native-sdlc.svg)
 
-Needs Node 20 or later. There is nothing to install.
+## Quick start
+
+You need Node 20 or later and git. There is nothing to install.
+
+```sh
+git clone https://github.com/padmarajnidagundi/ai-native-sdlc.git
+cd ai-native-sdlc
+npm test
+```
+
+The last lines should be:
 
 ```
-npm test         # offline, uses a saved copy of the page's price markup
-npm run check    # reads the live homepage; exits 1 if prices conflict
+# pass 4
+# fail 0
 ```
 
-To see the conflict even after the site is fixed:
+Then run the check against the saved copy of the homepage from 21 December:
 
-```
+```sh
 node src/check-prices.mjs test/fixtures/homepage-2026-12-21.html
 ```
+
+```
+CONFLICT  petrol: card ₹102.12, services ₹102.12, trending ₹106.39
+CONFLICT  diesel: card ₹95.2, trending ₹96.7
+```
+
+## Commands
+
+| Command | What it does | Needs network |
+| --- | --- | --- |
+| `npm test` | Runs the tests against saved HTML. This is the command that tells you whether the code works | No |
+| `npm run check` | Checks the live homepage | Yes |
+| `node src/check-prices.mjs <file-or-url>` | Checks a saved HTML file or any URL | Only for a URL |
+
+Exit codes for the check:
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Every price agrees in every place |
+| `1` | A price conflicts, or an expected price is missing. The problem is on the site, not in the script |
+| `2` | The page or file could not be read |
+
+The check only reads. It never changes the website.
+
+## Repository layout
+
+```
+.
+├── src/check-prices.mjs        # the check: a table of price places, checkPrices(html), and the CLI
+├── test/
+│   ├── check-prices.test.mjs   # one test per spec requirement
+│   └── fixtures/               # HTML copied from the live site. Evidence: never edit, add a dated file
+├── intent/
+│   ├── TEMPLATE.md             # start every change here
+│   ├── 001-price-consistency/  # intent.md → spec.md → plan.md for the check
+│   └── 002-fix-homepage-fuel-prices/  # the next change, started by the monitor
+├── .claude/
+│   ├── skills/live-price-display/  # rules for any change that touches a displayed price
+│   └── hooks/protect-fixtures.mjs  # blocks Claude from editing fixtures
+├── .github/workflows/
+│   ├── ci.yml                  # runs npm test on every pull request
+│   └── monitor.yml             # runs npm run check against the live site, by hand for now
+├── CLAUDE.md                   # commands and rules Claude Code follows in this repo
+├── REVIEW.md                   # what a reviewer checks, by risk level
+└── docs/where-to-start.md      # how to adopt this in your own team
+```
+
+## Common tasks
+
+### Start a new change
+1. Copy [intent/TEMPLATE.md](intent/TEMPLATE.md) to `intent/NNN-short-name/intent.md` and describe the problem.
+2. After a person accepts it, write `spec.md`, then `plan.md`, beside it. Each needs approval before the next.
+3. Write the tests from the plan, then the code. For a bug, the failing test comes first.
+
+### Check a new price, or a new place on the page
+Add a pattern to the `PRICES` table in [src/check-prices.mjs](src/check-prices.mjs), and add
+a test for it. If it changes what the check reports, update the requirements in
+[spec.md](intent/001-price-consistency/spec.md) first.
+
+### The site's markup changed and tests no longer match it
+Don't edit the existing fixture. Save the new markup as a new dated file, such as
+`test/fixtures/homepage-2027-01-15.html`, and point the tests at it.
+
+### Run the live check in CI
+Run the **monitor** workflow from the Actions tab. To run it daily, add the `schedule`
+shown in the comment at the top of [monitor.yml](.github/workflows/monitor.yml).
+
+### Work with Claude Code
+Open the repository in Claude Code. It reads [CLAUDE.md](CLAUDE.md), the price display
+skill and the fixtures hook on its own. To try the next change, ask:
+
+> Read intent/002-fix-homepage-fuel-prices/intent.md. Write spec.md beside it using the
+> live-price-display skill, and flag anything a human must decide.
 
 ## The six stages
 
@@ -80,13 +164,6 @@ Why work this way with AI: the spec is a short, reviewable file that both people
 Claude read. A person can check that it is right in a few minutes, and it gives Claude
 less to guess, so the generated code is easier to review.
 
-## Try the next change
-
-Open this repository in Claude Code and ask:
-
-> Read intent/002-fix-homepage-fuel-prices/intent.md. Write spec.md beside it using the
-> live-price-display skill, and flag anything a human must decide.
-
 ## What to measure
 
 Pick one number for speed and one for quality, so speed doesn't come at the cost of
@@ -135,13 +212,15 @@ uses `CLAUDE.md`, the skill and the hook.
 ### Do I need an API key?
 No. Nothing in this repository calls an AI model when it runs.
 
-### Does the price check change the website?
-No. It reads the homepage once per run and prints what it finds.
+### Why does `npm run check` fail when `npm test` passes?
+They test different things. `npm test` checks the code against saved HTML. `npm run check`
+checks today's live site, so exit code 1 means the site shows conflicting or missing
+prices. See [the exit codes](#commands).
 
-### Why does `npm run check` fail?
-Exit code 1 means it found prices that disagree, or a price it could not find on the page.
-Exit code 2 means it could not read the page. `npm test` is the command that tells you
-whether the code works.
+### Why regular expressions instead of an HTML parser?
+The check reads twelve fixed values, which doesn't justify a dependency. If the markup
+changes, a pattern stops matching and the value is reported as missing, never as a pass.
+The reasoning is in [plan.md](intent/001-price-consistency/plan.md).
 
 ### How do I use this in my own project?
 Copy [the intent template](intent/TEMPLATE.md) and describe one small problem. Then write
@@ -152,30 +231,35 @@ To choose where to begin, follow [docs/where-to-start.md](docs/where-to-start.md
 ### Is this an official Anthropic project?
 No. It is an independent example based on Anthropic's published playbook.
 
-## Questions?
+## Contributing
 
-If you have any questions:
-
-- 💬 Open a [GitHub Discussion](https://github.com/padmarajnidagundi/ai-native-sdlc/discussions)
-- 🐛 Report bugs via [GitHub Issues](https://github.com/padmarajnidagundi/ai-native-sdlc/issues)
-
-**Response time:** Typically 24-48 hours.
-
----
-
-### First-Time Contributors Welcome! 👋👋👋👋👋👋
-
-New to open source? No problem! Look for issues labelled
+First-time contributors are welcome. Look for issues labelled
 [`good first issue`](https://github.com/padmarajnidagundi/ai-native-sdlc/labels/good%20first%20issue) or
 [`help wanted`](https://github.com/padmarajnidagundi/ai-native-sdlc/labels/help%20wanted).
-We provide mentorship and guidance to help you succeed.
-
-If none are open, here are some ways to start:
+If none are open, you could:
 
 - Fix a typo, or improve an explanation that confused you
 - Add a test for a case the price check does not cover yet
 - Add an intent for a small problem, using [the template](intent/TEMPLATE.md)
 
-Fork the repository, make your change on a branch, run `npm test`, and open a pull request.
+To send a change:
 
-**Thank you for making the AI-native SDLC easier to learn for everyone!** 🚀
+1. Fork the repository and create a branch, such as `fix/usd-pattern`.
+2. For a code change, start from an intent in `intent/`. Read its `intent.md`, `spec.md`
+   and `plan.md` before editing code.
+3. Run `npm test` and make sure it ends with `fail 0`.
+4. Open a pull request. Say which intent it implements, and what a reviewer should check
+   (see [REVIEW.md](REVIEW.md)).
+
+Rules reviewers check (see [REVIEW.md](REVIEW.md)):
+
+- Don't edit files in `test/fixtures/`. Add a new dated file instead.
+- If the code differs from `plan.md`, update `plan.md` in the same pull request.
+- Don't add dependencies without a reason in the plan.
+
+## Questions?
+
+- 💬 Ask in [GitHub Discussions](https://github.com/padmarajnidagundi/ai-native-sdlc/discussions)
+- 🐛 Report bugs in [GitHub Issues](https://github.com/padmarajnidagundi/ai-native-sdlc/issues)
+
+We usually reply within 24 to 48 hours.
